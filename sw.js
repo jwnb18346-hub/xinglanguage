@@ -1,5 +1,5 @@
 const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
-const CACHE_NAME = `xingo-v66-${BASE_PATH || 'root'}`;
+const CACHE_NAME = `xingo-v67-${BASE_PATH || 'root'}`;
 const APP_SHELL = ['/', '/manifest.json', '/xingo-mark.svg', '/xingo-logo.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-192.png', '/icon-maskable-512.png'];
 
 self.addEventListener('install', (event) => {
@@ -25,6 +25,8 @@ self.addEventListener('fetch', (event) => {
 
   // Monitoring must always observe the live deployment rather than an offline cache.
   if (pathname === '/health.json') return;
+  // Login callbacks are one-time, network-only navigations; never cache their URL.
+  if (request.mode === 'navigate' && (url.searchParams.has('code') || url.searchParams.has('error'))) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(fetch(request).then((response) => {

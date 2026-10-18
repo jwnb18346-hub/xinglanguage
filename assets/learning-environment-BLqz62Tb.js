@@ -1,0 +1,1 @@
+import{ut as e}from"./icons-CssQUdmZ.js";var t=e(),n=(0,t.createContext)(null);function r(){return(0,t.useContext)(n)?.storage??window.localStorage}function i(){return(0,t.useContext)(n)?.AccountDialog}export{r as n,i as t};
