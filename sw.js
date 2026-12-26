@@ -1,9 +1,9 @@
 const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
-const CACHE_NAME = `xingo-v69-f4b5a672d1bc-${BASE_PATH || 'root'}`;
+const CACHE_NAME = `xingo-v69-f767ae9ce886-${BASE_PATH || 'root'}`;
 const APP_SHELL = ['/', '/manifest.json', '/xingo-mark.svg', '/xingo-logo.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-192.png', '/icon-maskable-512.png'];
 
 // Filled from this build's hashed JS/CSS; no book, video, user data or account URLs.
-const BOOT_FILES = ["/assets/FoundationLab-DIcdjvq1.js","/assets/FoundationLab-DutNeRYz.css","/assets/Library-CACQmgEA.js","/assets/ListeningCheck-C3OLzpbN.js","/assets/ListeningCheck-D4pONeB0.css","/assets/LocalAccountModal-ByzGO1bM.css","/assets/LocalAccountModal-NBMcdSum.js","/assets/Progress-6PYadvUk.js","/assets/Progress-DBxnqIVv.css","/assets/Welcome-DAC7b7Ly.js","/assets/Welcome-DC_5rV1z.css","/assets/a11y-CE8YMLzF.js","/assets/courseHistory-BcIwFZ7o.js","/assets/icons-BEhp9sop.js","/assets/index-BcZCZScM.js","/assets/index-CNhgJJdl.css","/assets/learning-environment-Bf_Fgzwi.js","/assets/learning-resources-DdAl8L11.js","/assets/learningBackup-MXaOYoiz.js","/assets/react-C6TL6bjY.js","/assets/rolldown-runtime-D9-fqq9M.js","/assets/useCourseCursor-C3FEX3Ad.js"];
+const BOOT_FILES = ["/assets/ExamReview-C_2BQyp9.js","/assets/ExamReview-CkDNJVqk.css","/assets/FoundationLab-4mnZV2dQ.js","/assets/FoundationLab-DutNeRYz.css","/assets/Library-B87KAvhl.js","/assets/ListeningCheck-D4pONeB0.css","/assets/ListeningCheck-e6P46Wdy.js","/assets/LocalAccountModal-BT92u8kt.js","/assets/LocalAccountModal-ByzGO1bM.css","/assets/Progress-C4WM5ApA.js","/assets/Progress-DBxnqIVv.css","/assets/Welcome-D5nZbe2t.js","/assets/Welcome-DC_5rV1z.css","/assets/a11y-CE8YMLzF.js","/assets/courseHistory-C32iopZ-.js","/assets/icons-B1KL0uM5.js","/assets/index-CP3OVrhG.js","/assets/index-Cz2lyD1U.css","/assets/learning-environment-B_bGRCYo.js","/assets/learning-resources-DdAl8L11.js","/assets/learningBackup-MXaOYoiz.js","/assets/react-60gMgO7D.js","/assets/rolldown-runtime-D9-fqq9M.js","/assets/useCourseCursor-h0aJkEkU.js"];
 const root = BASE_PATH + '/';
 const html = response => /text\/html/i.test(response.headers.get('content-type') || '');
 
