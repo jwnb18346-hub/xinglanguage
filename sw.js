@@ -1,9 +1,9 @@
 const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
-const CACHE_NAME = `xingo-v69-f767ae9ce886-${BASE_PATH || 'root'}`;
+const CACHE_NAME = `xingo-v69-54cd9e925034-${BASE_PATH || 'root'}`;
 const APP_SHELL = ['/', '/manifest.json', '/xingo-mark.svg', '/xingo-logo.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-192.png', '/icon-maskable-512.png'];
 
 // Filled from this build's hashed JS/CSS; no book, video, user data or account URLs.
-const BOOT_FILES = ["/assets/ExamReview-C_2BQyp9.js","/assets/ExamReview-CkDNJVqk.css","/assets/FoundationLab-4mnZV2dQ.js","/assets/FoundationLab-DutNeRYz.css","/assets/Library-B87KAvhl.js","/assets/ListeningCheck-D4pONeB0.css","/assets/ListeningCheck-e6P46Wdy.js","/assets/LocalAccountModal-BT92u8kt.js","/assets/LocalAccountModal-ByzGO1bM.css","/assets/Progress-C4WM5ApA.js","/assets/Progress-DBxnqIVv.css","/assets/Welcome-D5nZbe2t.js","/assets/Welcome-DC_5rV1z.css","/assets/a11y-CE8YMLzF.js","/assets/courseHistory-C32iopZ-.js","/assets/icons-B1KL0uM5.js","/assets/index-CP3OVrhG.js","/assets/index-Cz2lyD1U.css","/assets/learning-environment-B_bGRCYo.js","/assets/learning-resources-DdAl8L11.js","/assets/learningBackup-MXaOYoiz.js","/assets/react-60gMgO7D.js","/assets/rolldown-runtime-D9-fqq9M.js","/assets/useCourseCursor-h0aJkEkU.js"];
+const BOOT_FILES = ["/assets/ExamReview-CkDNJVqk.css","/assets/ExamReview-d1VzC56I.js","/assets/FoundationLab-DutNeRYz.css","/assets/FoundationLab-DvlbPoJ8.js","/assets/Library-CanKkn_q.js","/assets/ListeningCheck-D4pONeB0.css","/assets/ListeningCheck-VtrtkAqU.js","/assets/LocalAccountModal-ByzGO1bM.css","/assets/LocalAccountModal-ibc3PE_m.js","/assets/Progress-C2RAMcHS.js","/assets/Progress-DBxnqIVv.css","/assets/Welcome-DC_5rV1z.css","/assets/Welcome-IGs3gLkd.js","/assets/a11y-CE8YMLzF.js","/assets/courseHistory-C0XCf1QN.js","/assets/icons-B1KL0uM5.js","/assets/index-BZyVIzot.css","/assets/index-CF5YSPB1.js","/assets/learning-environment-B_bGRCYo.js","/assets/learning-resources-DdAl8L11.js","/assets/learningBackup-MXaOYoiz.js","/assets/react-60gMgO7D.js","/assets/rolldown-runtime-D9-fqq9M.js","/assets/useCourseCursor-JsraFWMn.js"];
 const root = BASE_PATH + '/';
 const html = response => /text\/html/i.test(response.headers.get('content-type') || '');
 
