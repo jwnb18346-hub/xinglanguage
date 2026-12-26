@@ -1,58 +1,77 @@
 const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
-const CACHE_NAME = `xingo-v67-${BASE_PATH || 'root'}`;
+const CACHE_NAME = `xingo-v69-f4b5a672d1bc-${BASE_PATH || 'root'}`;
 const APP_SHELL = ['/', '/manifest.json', '/xingo-mark.svg', '/xingo-logo.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-192.png', '/icon-maskable-512.png'];
 
-self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL.map((path) => BASE_PATH + path))));
-});
+// Filled from this build's hashed JS/CSS; no book, video, user data or account URLs.
+const BOOT_FILES = ["/assets/FoundationLab-DIcdjvq1.js","/assets/FoundationLab-DutNeRYz.css","/assets/Library-CACQmgEA.js","/assets/ListeningCheck-C3OLzpbN.js","/assets/ListeningCheck-D4pONeB0.css","/assets/LocalAccountModal-ByzGO1bM.css","/assets/LocalAccountModal-NBMcdSum.js","/assets/Progress-6PYadvUk.js","/assets/Progress-DBxnqIVv.css","/assets/Welcome-DAC7b7Ly.js","/assets/Welcome-DC_5rV1z.css","/assets/a11y-CE8YMLzF.js","/assets/courseHistory-BcIwFZ7o.js","/assets/icons-BEhp9sop.js","/assets/index-BcZCZScM.js","/assets/index-CNhgJJdl.css","/assets/learning-environment-Bf_Fgzwi.js","/assets/learning-resources-DdAl8L11.js","/assets/learningBackup-MXaOYoiz.js","/assets/react-C6TL6bjY.js","/assets/rolldown-runtime-D9-fqq9M.js","/assets/useCourseCursor-C3FEX3Ad.js"];
+const root = BASE_PATH + '/';
+const html = response => /text\/html/i.test(response.headers.get('content-type') || '');
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('xingo-') && key !== CACHE_NAME).map((key) => caches.delete(key)))));
-  self.clients.claim();
-});
-
-self.addEventListener('message', (event) => {
-  if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
-});
-
-self.addEventListener('fetch', (event) => {
-  const request = event.request;
-  if (request.method !== 'GET') return;
-  const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
-  if (BASE_PATH && !url.pathname.startsWith(BASE_PATH + '/')) return;
-  const pathname = url.pathname.slice(BASE_PATH.length);
-
-  // Monitoring must always observe the live deployment rather than an offline cache.
-  if (pathname === '/health.json') return;
-  // Login callbacks are one-time, network-only navigations; never cache their URL.
-  if (request.mode === 'navigate' && (url.searchParams.has('code') || url.searchParams.has('error'))) return;
-
-  if (request.mode === 'navigate') {
-    event.respondWith(fetch(request).then((response) => {
-      const copy = response.clone();
-      if (response.ok) void caches.open(CACHE_NAME).then((cache) => cache.put(BASE_PATH + '/', copy));
-      return response;
-    }).catch(() => caches.match(BASE_PATH + '/')));
-    return;
-  }
-
-  if (pathname.startsWith('/audio/')) {
-    // Let the browser handle byte-range requests and its immutable HTTP cache.
-    // Intercepting media here forces a full download before playback can begin.
-    return;
-  }
-
-  if (pathname.startsWith('/assets/') || pathname.startsWith('/books/text/') || /\.(?:png|svg|json)$/.test(pathname)) {
-    event.respondWith(caches.match(request).then(async (cached) => {
-      if (cached && !cached.headers.get('content-type')?.includes('text/html')) return cached;
-      if (cached) await caches.delete(request);
-      const response = await fetch(request);
-      if (response.ok && !response.headers.get('content-type')?.includes('text/html')) {
-        const copy = response.clone();
-        void caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const paths = [...APP_SHELL, ...BOOT_FILES].map(path => BASE_PATH + path);
+    await cache.addAll(paths.map(path => new Request(new URL(path, self.location.origin), {cache: path.includes('/assets/') ? 'default' : 'no-cache'})));
+    for (const path of paths) {
+      const entry = await cache.match(path);
+      if (!entry || (path === root ? !html(entry) : html(entry))) {
+        await cache.delete(path);
+        throw Error('Incomplete offline package');
       }
-      return response;
-    }));
+    }
+  })());
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys().catch(() => []);
+    for (const key of keys) {
+      const version = key.match(/^xingo-v\d+-(?:[a-f0-9]{12}-)?(.+)$/);
+      if (version?.[1] === (BASE_PATH || 'root') && key !== CACHE_NAME)
+        await caches.delete(key).catch(() => false);
+    }
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', event => {
+  if (event.data?.type === 'SKIP_WAITING') event.waitUntil(self.skipWaiting());
+});
+
+async function navigate(request) {
+  let response;
+  try {
+    response = await fetch(request);
+    if (response.status < 500) return response;
+  } catch { /* fall through to the matching offline shell */ }
+  const cached = await caches.open(CACHE_NAME).then(cache => cache.match(root)).catch(() => null);
+  return (cached && html(cached) && cached) || response ||
+    new Response('离线内容尚未准备好，请联网后重试。', { status:503, headers:{'Content-Type':'text/plain; charset=utf-8'} });
+}
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || request.headers.has('range')) return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || !url.pathname.startsWith(root)) return;
+  const pathname = url.pathname.slice(BASE_PATH.length);
+  if (pathname === '/health.json' || pathname.startsWith('/api/') || pathname.startsWith('/audio/') || pathname.startsWith('/downloads/')) return;
+  if (url.searchParams.has('code') || url.searchParams.has('error') || url.searchParams.has('token_hash')) return;
+  if (request.mode === 'navigate') {
+    if (!/\.[a-z0-9]+$/i.test(pathname) || pathname.endsWith('/index.html')) event.respondWith(navigate(request));
+    return;
   }
+  if (!pathname.startsWith('/assets/') && !pathname.startsWith('/books/text/') && !APP_SHELL.includes(pathname)) return;
+  const job = (async () => {
+    const cache = await caches.open(CACHE_NAME).catch(() => null);
+    const cached = await cache?.match(request).catch(() => undefined);
+    if (cached && cached.status === 200 && !html(cached)) return {response: cached};
+    if (cached) await cache.delete(request).catch(() => false);
+    const response = await fetch(request);
+    const persist = cache && response.status === 200 && !html(response) && !/no-store/i.test(response.headers.get('cache-control') || '');
+    const saved = persist ? cache.put(request, response.clone()).catch(() => undefined) : undefined;
+    return { response, saved };
+  })();
+  event.respondWith(job.then(result => result.response));
+  event.waitUntil(job.then(result => result.saved).catch(() => undefined));
 });
