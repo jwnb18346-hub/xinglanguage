@@ -1,9 +1,9 @@
 const BASE_PATH = new URL(self.registration.scope).pathname.replace(/\/$/, '');
-const CACHE_NAME = `xingo-v69-54cd9e925034-${BASE_PATH || 'root'}`;
+const CACHE_NAME = `xingo-v69-24763f129d55-${BASE_PATH || 'root'}`;
 const APP_SHELL = ['/', '/manifest.json', '/xingo-mark.svg', '/xingo-logo.svg', '/icon-192.png', '/icon-512.png', '/icon-maskable-192.png', '/icon-maskable-512.png'];
 
 // Filled from this build's hashed JS/CSS; no book, video, user data or account URLs.
-const BOOT_FILES = ["/assets/ExamReview-CkDNJVqk.css","/assets/ExamReview-d1VzC56I.js","/assets/FoundationLab-DutNeRYz.css","/assets/FoundationLab-DvlbPoJ8.js","/assets/Library-CanKkn_q.js","/assets/ListeningCheck-D4pONeB0.css","/assets/ListeningCheck-VtrtkAqU.js","/assets/LocalAccountModal-ByzGO1bM.css","/assets/LocalAccountModal-ibc3PE_m.js","/assets/Progress-C2RAMcHS.js","/assets/Progress-DBxnqIVv.css","/assets/Welcome-DC_5rV1z.css","/assets/Welcome-IGs3gLkd.js","/assets/a11y-CE8YMLzF.js","/assets/courseHistory-C0XCf1QN.js","/assets/icons-B1KL0uM5.js","/assets/index-BZyVIzot.css","/assets/index-CF5YSPB1.js","/assets/learning-environment-B_bGRCYo.js","/assets/learning-resources-DdAl8L11.js","/assets/learningBackup-MXaOYoiz.js","/assets/react-60gMgO7D.js","/assets/rolldown-runtime-D9-fqq9M.js","/assets/useCourseCursor-JsraFWMn.js"];
+const BOOT_FILES = ["/assets/ExamReview-CHUCaIaF.js","/assets/ExamReview-CkDNJVqk.css","/assets/FoundationLab-CA7A4SBS.js","/assets/FoundationLab-DutNeRYz.css","/assets/Library-v8uNMiI0.js","/assets/ListeningCheck-1q6y2pnK.js","/assets/ListeningCheck-D4pONeB0.css","/assets/LocalAccountModal-ByzGO1bM.css","/assets/LocalAccountModal-bfpux0_4.js","/assets/Progress-DSnjX_ka.js","/assets/Progress-DmZ6CMSZ.css","/assets/Welcome-D6PZjhlb.js","/assets/Welcome-DC_5rV1z.css","/assets/a11y-CE8YMLzF.js","/assets/courseHistory-DdD2CUhx.js","/assets/evidenceReview-DSpByOUt.js","/assets/icons-B1KL0uM5.js","/assets/index-BZyVIzot.css","/assets/index-BsPyNXXq.js","/assets/learning-environment-B_bGRCYo.js","/assets/learning-resources-DdAl8L11.js","/assets/learningBackup-MXaOYoiz.js","/assets/react-60gMgO7D.js","/assets/rolldown-runtime-D9-fqq9M.js","/assets/useCourseCursor-Dlark941.js"];
 const root = BASE_PATH + '/';
 const html = response => /text\/html/i.test(response.headers.get('content-type') || '');
 
